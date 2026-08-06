@@ -1,0 +1,19 @@
+User-agent: *
+
+Allow: /
+Allow: /course/
+Allow: /about
+
+# Block internal files
+Disallow: /src/
+Disallow: /node_modules/
+Disallow: /scripts/
+Disallow: /backend/
+
+Disallow: /*.json$
+Disallow: /*.md$
+Disallow: /*.log$
+Disallow: /*.env$
+
+# Sitemap
+Sitemap: https://stribble.site/sitemap.xml

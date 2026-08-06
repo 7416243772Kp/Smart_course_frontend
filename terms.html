@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="index, follow"/>
+  <title>Terms & Conditions | Stribble</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:#f8fafc;
+      color:#1e293b;
+      line-height:1.8;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      color:white;
+      padding:60px 20px;
+    }
+
+    .hero-container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .hero h1{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      max-width:850px;
+      font-size:16px;
+    }
+
+    .wrapper{
+      max-width:1200px;
+      margin:40px auto;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:30px;
+    }
+
+    .toc{
+      position:sticky;
+      top:20px;
+      align-self:start;
+      background:white;
+      border:1px solid #e2e8f0;
+      border-radius:12px;
+      padding:25px;
+      max-height:85vh;
+      overflow:auto;
+    }
+
+    .toc h3{
+      margin-bottom:18px;
+      font-size:20px;
+      color:#0f172a;
+    }
+
+    .toc a{
+      display:block;
+      text-decoration:none;
+      color:#475569;
+      margin-bottom:12px;
+      font-size:15px;
+      transition:0.2s;
+    }
+
+    .toc a:hover{
+      color:#2563eb;
+      transform:translateX(3px);
+    }
+
+    .content{
+      background:white;
+      border:1px solid #e2e8f0;
+      border-radius:12px;
+      padding:40px;
+    }
+
+    .notice{
+      background:#fee2e2;
+      border:1px solid #fecaca;
+      color:#991b1b;
+      padding:18px;
+      border-radius:10px;
+      margin-bottom:35px;
+      font-weight:bold;
+    }
+
+    section{
+      margin-bottom:50px;
+    }
+
+    section h2{
+      font-size:30px;
+      margin-bottom:20px;
+      color:#0f172a;
+      border-bottom:2px solid #e2e8f0;
+      padding-bottom:10px;
+    }
+
+    section h3{
+      margin-top:25px;
+      margin-bottom:12px;
+      color:#1e293b;
+      font-size:21px;
+    }
+
+    p{
+      margin-bottom:16px;
+      color:#334155;
+    }
+
+    ul{
+      padding-left:20px;
+      margin-bottom:20px;
+    }
+
+    li{
+      margin-bottom:10px;
+      color:#334155;
+    }
+
+    strong{
+      color:#0f172a;
+    }
+
+    .highlight{
+      background:#eff6ff;
+      border-left:4px solid #2563eb;
+      padding:18px;
+      border-radius:8px;
+      margin:20px 0;
+    }
+
+    .warning{
+      background:#fff7ed;
+      border-left:4px solid #ea580c;
+      padding:18px;
+      border-radius:8px;
+      margin:20px 0;
+    }
+
+    .footer{
+      background:#0f172a;
+      color:#cbd5e1;
+      padding:50px 20px;
+      margin-top:60px;
+    }
+
+    .footer-container{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+    }
+
+    .footer h4{
+      color:white;
+      margin-bottom:15px;
+    }
+
+    .footer a{
+      display:block;
+      color:#94a3b8;
+      text-decoration:none;
+      margin-bottom:10px;
+    }
+
+    .footer a:hover{
+      color:white;
+    }
+
+    .footer-bottom{
+      text-align:center;
+      margin-top:40px;
+      padding-top:20px;
+      border-top:1px solid #334155;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    .last-updated{
+      margin-top:20px;
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+
+      .wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .toc{
+        position:relative;
+        top:0;
+        max-height:none;
+      }
+
+      .hero h1{
+        font-size:34px;
+      }
+
+      .content{
+        padding:25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-container">
+      <h1>Terms & Conditions</h1>
+
+      <p>
+        These Terms & Conditions govern your use of the Stribble platform, services, 
+        applications, digital products, and educational content. By accessing or using 
+        our platform, you agree to comply with all the terms outlined below.
+      </p>
+
+      <div class="last-updated">
+        Last Updated: [Insert Date]
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <aside class="toc">
+      <h3>Table of Contents</h3>
+
+      <a href="#acceptance">1. Acceptance of Terms</a>
+      <a href="#eligibility">2. Eligibility</a>
+      <a href="#platform">3. Platform Overview</a>
+      <a href="#accounts">4. User Accounts</a>
+      <a href="#security">5. Account Security</a>
+      <a href="#license">6. Content License</a>
+      <a href="#payments">7. Payments & Taxes</a>
+      <a href="#refunds">8. Refund Policy</a>
+      <a href="#delivery">9. Course Delivery</a>
+      <a href="#piracy">10. Anti-Piracy Policy</a>
+      <a href="#restrictions">11. Prohibited Activities</a>
+      <a href="#reviews">12. User Content & Reviews</a>
+      <a href="#promoters">13. Affiliate & Promoter Terms</a>
+      <a href="#termination">14. Suspension & Termination</a>
+      <a href="#liability">15. Limitation of Liability</a>
+      <a href="#disclaimer">16. Educational Disclaimer</a>
+      <a href="#privacy">17. Privacy & Security</a>
+      <a href="#jurisdiction">18. Governing Law</a>
+      <a href="#changes">19. Policy Changes</a>
+      <a href="#contact">20. Contact Information</a>
+    </aside>
+
+    <main class="content">
+
+      <div class="notice">
+        IF YOU DO NOT ACCEPT THESE TERMS & CONDITIONS OR IF YOU DO NOT AGREE TO FOLLOW THESE POLICIES, YOU MUST NOT USE THE STRIBBLE PLATFORM OR ANY OF ITS SERVICES.
+      </div>
+
+      <section id="acceptance">
+        <h2>1. Acceptance of Terms</h2>
+
+        <p>
+          By accessing, browsing, registering, purchasing, or using Stribble, you confirm that you have read, understood, and agreed to these Terms & Conditions, our Privacy Policy, Refund Policy, and all other platform policies.
+        </p>
+
+        <p>
+          Your continued use of the platform constitutes legally binding acceptance of these terms.
+        </p>
+
+        <div class="highlight">
+          These Terms apply to all users including visitors, registered users, customers, affiliates/promoters, and anyone accessing the platform.
+        </div>
+      </section>
+
+      <section id="eligibility">
+        <h2>2. Eligibility</h2>
+
+        <p>
+          To use Stribble, you must:
+        </p>
+
+        <ul>
+          <li>Be legally capable of entering a binding agreement.</li>
+          <li>Provide accurate information during registration.</li>
+          <li>Use the platform only for lawful purposes.</li>
+        </ul>
+
+        <p>
+          Users under the age of 18 may use the platform only with parental or legal guardian permission and supervision.
+        </p>
+
+        <p>
+          By making a purchase, users under 18 confirm that parental consent has been obtained.
+        </p>
+      </section>
+
+      <section id="platform">
+        <h2>3. Platform Overview</h2>
+
+        <p>
+          Stribble is an educational e-commerce platform that provides digital educational courses in categories such as:
+        </p>
+
+        <ul>
+          <li>Programming</li>
+          <li>Artificial Intelligence</li>
+          <li>Data Structures</li>
+          <li>Social Media Growth</li>
+          <li>Video Editing</li>
+          <li>Graphic Designing</li>
+          <li>Cooking Skills</li>
+          <li>Personal Development</li>
+          <li>And other educational topics</li>
+        </ul>
+
+        <p>
+          All content available on Stribble is created exclusively by the platform owner/admin and is protected under copyright and intellectual property laws.
+        </p>
+
+        <div class="warning">
+          Stribble does NOT allow public user uploads of educational content or third-party course publishing.
+        </div>
+      </section>
+
+      <section id="accounts">
+        <h2>4. User Accounts</h2>
+
+        <p>
+          Users are required to create an account to access purchased courses.
+        </p>
+
+        <p>
+          Login methods may include:
+        </p>
+
+        <ul>
+          <li>Email & password authentication</li>
+          <li>Google OAuth login</li>
+          <li>OTP-based authentication</li>
+          <li>Password reset via OTP verification</li>
+        </ul>
+
+        <p>
+          You are responsible for maintaining the confidentiality of your account credentials.
+        </p>
+
+        <p>
+          You agree not to:
+        </p>
+
+        <ul>
+          <li>Share your account credentials</li>
+          <li>Allow unauthorized access</li>
+          <li>Use another person's account</li>
+          <li>Attempt to bypass platform security systems</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>5. Account Security & Session Restrictions</h2>
+
+        <p>
+          Stribble uses account protection systems to reduce unauthorized sharing and piracy.
+        </p>
+
+        <p>
+          Users may only access the platform from one active session/device at a time.
+        </p>
+
+        <p>
+          If another login attempt is detected:
+        </p>
+
+        <ul>
+          <li>The active device/session information may be displayed.</li>
+          <li>Access from the new device may be blocked.</li>
+          <li>The user may be required to manually logout from the previous device.</li>
+          <li>Unauthorized multi-device access attempts may trigger temporary restrictions or account review.</li>
+        </ul>
+
+        <p>
+          Repeated suspicious access behavior may result in:
+        </p>
+
+        <ul>
+          <li>Temporary suspension</li>
+          <li>Permanent account termination</li>
+          <li>Refund restrictions</li>
+          <li>Legal investigation</li>
+        </ul>
+      </section>
+
+      <section id="license">
+        <h2>6. Digital Content License</h2>
+
+        <div class="highlight">
+          Users DO NOT own the purchased course content.
+        </div>
+
+        <p>
+          When purchasing a course, users receive a limited, revocable, non-transferable, non-exclusive license to access and view the course content through the Stribble platform.
+        </p>
+
+        <p>
+          This license does NOT permit users to:
+        </p>
+
+        <ul>
+          <li>Download the content</li>
+          <li>Resell the content</li>
+          <li>Redistribute the content</li>
+          <li>Copy or reproduce the content</li>
+          <li>Share accounts</li>
+          <li>Upload the content elsewhere</li>
+          <li>Claim ownership of the content</li>
+          <li>Use the content commercially</li>
+        </ul>
+
+        <p>
+          Course access remains valid for the lifetime of the platform unless access is revoked due to policy violations.
+        </p>
+      </section>
+
+      <section id="payments">
+        <h2>7. Payments & Taxes</h2>
+
+        <p>
+          All payments on Stribble are securely processed through third-party payment gateways including Cashfree.
+        </p>
+
+        <p>
+          Stribble does not store raw credit card or banking information on its servers.
+        </p>
+
+        <p>
+          Accepted payment methods depend on the payment methods supported by Cashfree.
+        </p>
+
+        <p>
+          All prices displayed on the platform are in Indian Rupees (INR) and are inclusive of applicable taxes including GST where applicable.
+        </p>
+
+        <p>
+          GST Number: [Insert GST Number]
+        </p>
+
+        <p>
+          Coupon codes are optional and may apply only to specific courses.
+        </p>
+
+        <p>
+          Stribble reserves the right to:
+        </p>
+
+        <ul>
+          <li>Cancel suspicious transactions</li>
+          <li>Refuse service</li>
+          <li>Restrict purchases</li>
+          <li>Block abusive users</li>
+          <li>Investigate fraudulent activity</li>
+        </ul>
+      </section>
+
+      <section id="refunds">
+        <h2>8. Refund Policy</h2>
+
+        <p>
+          Stribble offers full refunds within 7 days from the original purchase date.
+        </p>
+
+        <p>
+          Refund requests submitted after 7 days from purchase are generally not eligible.
+        </p>
+
+        <p>
+          Approved refunds will revoke access to the associated course permanently.
+        </p>
+
+        <p>
+          Refunds are processed back to the original payment method used during purchase.
+        </p>
+
+        <p>
+          Refund processing times may vary depending on banking systems and payment providers.
+        </p>
+
+        <div class="warning">
+          Suspicious refund abuse, repeated fraudulent purchases, or malicious refund behavior may result in permanent account restrictions and refund denial.
+        </div>
+      </section>
+
+      <section id="delivery">
+        <h2>9. Course Delivery & Access</h2>
+
+        <p>
+          Courses are delivered digitally through the user's dashboard and course access system.
+        </p>
+
+        <p>
+          Stribble does NOT provide:
+        </p>
+
+        <ul>
+          <li>PDF downloads</li>
+          <li>Physical delivery</li>
+          <li>Email downloadable attachments</li>
+        </ul>
+
+        <p>
+          Access is generally granted instantly after successful payment confirmation.
+        </p>
+
+        <p>
+          However, delays may occur due to:
+        </p>
+
+        <ul>
+          <li>Payment verification</li>
+          <li>Technical maintenance</li>
+          <li>Fraud checks</li>
+          <li>Server-related issues</li>
+          <li>Payment gateway delays</li>
+        </ul>
+
+        <p>
+          An internet connection is required to access the courses.
+        </p>
+      </section>
+
+      <section id="piracy">
+        <h2>10. Anti-Piracy & Intellectual Property Protection</h2>
+
+        <p>
+          All platform content including courses, branding, text, graphics, educational materials, layouts, and systems are protected by copyright and intellectual property laws.
+        </p>
+
+        <p>
+          Stribble uses multiple anti-piracy measures including:
+        </p>
+
+        <ul>
+          <li>Right-click disabling</li>
+          <li>Text selection restrictions</li>
+          <li>Inactive tab blur protection</li>
+          <li>Session monitoring</li>
+          <li>Watermark/email identification systems</li>
+          <li>Access restriction systems</li>
+        </ul>
+
+        <p>
+          Any attempt to:
+        </p>
+
+        <ul>
+          <li>Leak content</li>
+          <li>Share courses publicly</li>
+          <li>Upload course materials online</li>
+          <li>Sell copied materials</li>
+          <li>Share accounts</li>
+          <li>Bypass platform protection systems</li>
+        </ul>
+
+        <p>
+          may result in:
+        </p>
+
+        <ul>
+          <li>Permanent account termination</li>
+          <li>Immediate access revocation</li>
+          <li>Legal action</li>
+          <li>Financial damages claims</li>
+          <li>Civil or criminal proceedings where applicable</li>
+        </ul>
+
+        <div class="warning">
+          Serious copyright violations or defamatory actions against the platform may result in legal proceedings and compensation claims.
+        </div>
+      </section>
+
+      <section id="restrictions">
+        <h2>11. Prohibited Activities</h2>
+
+        <p>
+          Users may NOT:
+        </p>
+
+        <ul>
+          <li>Use bots, automation, scraping tools, or malicious scripts</li>
+          <li>Attempt to hack or disrupt the platform</li>
+          <li>Perform DDoS attacks</li>
+          <li>Attempt unauthorized access</li>
+          <li>Inject malicious code</li>
+          <li>Spread malware</li>
+          <li>Harass platform staff</li>
+          <li>Impersonate others</li>
+          <li>Commit fraud</li>
+          <li>Violate applicable laws</li>
+        </ul>
+
+        <p>
+          Violations may lead to immediate suspension without prior notice.
+        </p>
+      </section>
+
+      <section id="reviews">
+        <h2>12. User Content, Reviews & Attachments</h2>
+
+        <p>
+          Users may submit:
+        </p>
+
+        <ul>
+          <li>Course reviews</li>
+          <li>Support tickets</li>
+          <li>Contact form messages</li>
+          <li>Image attachments</li>
+        </ul>
+
+        <p>
+          Users remain responsible for the legality and accuracy of submitted content.
+        </p>
+
+        <p>
+          Stribble reserves the right to remove:
+        </p>
+
+        <ul>
+          <li>Abusive content</li>
+          <li>Illegal material</li>
+          <li>Spam</li>
+          <li>Defamatory content</li>
+          <li>Misleading reviews</li>
+        </ul>
+      </section>
+
+      <section id="promoters">
+        <h2>13. Affiliate & Promoter Terms</h2>
+
+        <p>
+          Stribble may provide promotional coupon codes to affiliates/promoters.
+        </p>
+
+        <p>
+          Promoters may receive commission-based payouts for valid completed sales.
+        </p>
+
+        <p>
+          Promoters are prohibited from:
+        </p>
+
+        <ul>
+          <li>Spam marketing</li>
+          <li>Misleading advertising</li>
+          <li>Fake traffic generation</li>
+          <li>Coupon abuse</li>
+          <li>Self-referrals</li>
+          <li>Fraudulent promotion</li>
+        </ul>
+
+        <p>
+          Stribble reserves the right to revoke promoter privileges, withhold commissions, or terminate promotional access for violations.
+        </p>
+      </section>
+
+      <section id="termination">
+        <h2>14. Suspension & Termination</h2>
+
+        <p>
+          Stribble reserves the right to suspend, restrict, or permanently terminate any account at its sole discretion for:
+        </p>
+
+        <ul>
+          <li>Policy violations</li>
+          <li>Piracy</li>
+          <li>Fraud</li>
+          <li>Security abuse</li>
+          <li>Illegal activities</li>
+          <li>Defamation</li>
+          <li>Unauthorized sharing</li>
+        </ul>
+
+        <p>
+          Access may be revoked without prior warning in severe cases.
+        </p>
+      </section>
+
+      <section id="liability">
+        <h2>15. Limitation of Liability</h2>
+
+        <p>
+          Stribble and its owner shall not be liable for:
+        </p>
+
+        <ul>
+          <li>Indirect losses</li>
+          <li>Business interruption</li>
+          <li>Data loss</li>
+          <li>Learning outcome dissatisfaction</li>
+          <li>Technical downtime</li>
+          <li>Third-party service failures</li>
+        </ul>
+
+        <p>
+          Platform services are provided on an “as-is” and “as-available” basis.
+        </p>
+      </section>
+
+      <section id="disclaimer">
+        <h2>16. Educational Disclaimer</h2>
+
+        <p>
+          All courses on Stribble are intended strictly for educational and informational purposes.
+        </p>
+
+        <p>
+          Stribble does NOT guarantee:
+        </p>
+
+        <ul>
+          <li>Income generation</li>
+          <li>Business growth</li>
+          <li>Social media success</li>
+          <li>Guaranteed results</li>
+          <li>Employment outcomes</li>
+        </ul>
+
+        <div class="warning">
+          Results vary between individuals depending on effort, consistency, skill level, external factors, and personal circumstances.
+        </div>
+
+        <p>
+          Users are solely responsible for how they apply the knowledge obtained from the platform.
+        </p>
+      </section>
+
+      <section id="privacy">
+        <h2>17. Privacy & Security</h2>
+
+        <p>
+          Stribble implements security systems to protect user data and platform infrastructure.
+        </p>
+
+        <p>
+          Passwords are stored using irreversible hashing mechanisms and sensitive systems are encrypted where applicable.
+        </p>
+
+        <p>
+          Additional details regarding data collection, storage, cookies, analytics, and third-party services are explained in the Privacy Policy.
+        </p>
+      </section>
+
+      <section id="jurisdiction">
+        <h2>18. Governing Law & Jurisdiction</h2>
+
+        <p>
+          These Terms & Conditions shall be governed by and interpreted in accordance with the laws of India.
+        </p>
+
+        <p>
+          Exclusive jurisdiction for all disputes shall lie with the courts located in:
+        </p>
+
+        <div class="highlight">
+          Kotthapeta, Dr. B.R. Ambedkar Konaseema District, Andhra Pradesh, India - 533229
+        </div>
+      </section>
+
+      <section id="changes">
+        <h2>19. Policy Changes</h2>
+
+        <p>
+          Stribble reserves the right to update, modify, or replace these Terms & Conditions at any time without prior notice.
+        </p>
+
+        <p>
+          Continued use of the platform after updates constitutes acceptance of the revised policies.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>20. Contact Information</h2>
+
+        <p>
+          Platform Name: <strong>Stribble</strong>
+        </p>
+
+        <p>
+          Support Email: <strong>support@stribble.site</strong>
+        </p>
+
+        <p>
+          Business Address:
+        </p>
+
+        <p>
+          Palivela Village, Pujaripalem,<br>
+          Kotthapeta Mandal,<br>
+          Dr. B.R. Ambedkar Konaseema District,<br>
+          Andhra Pradesh, India - 533229
+        </p>
+
+        <div class="highlight">
+          In accordance with the Consumer Protection (E-Commerce) Rules, 2020:
+          <br><br>
+
+          Grievance Officer Name: [Insert Grievance Officer Name]
+          <br>
+          Email: [Insert Grievance Officer Email]
+          <br>
+          Phone: [Insert Phone Number]
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <div>
+        <h4>Legal</h4>
+        <a href="/terms.html">Terms & Conditions</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/refund.html">Refund Policy</a>
+        <a href="/delivery-policy.html">Delivery Policy</a>
+      </div>
+
+      <div>
+        <h4>Platform</h4>
+        <a href="/">Home</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+
+      <div>
+        <h4>Support</h4>
+        <p style="color:#94a3b8;">
+          Support Hours:
+          <br><br>
+          6:00 AM – 10:00 PM IST
+          <br><br>
+          Typical Response Time:
+          <br>
+          2–30 Minutes
+          <br><br>
+          Maximum Delay:
+          <br>
+          Up to 4 Days
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Stribble. All rights reserved.
+    </div>
+
+  </footer>
+
+</body>
+</html>

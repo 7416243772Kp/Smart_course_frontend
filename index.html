@@ -1,0 +1,571 @@
+<!-- C:\Ebook\public\index.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stribble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">Stribble</span>
+      </a>
+
+      <button id="navToggle" class="nav__toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav__links">
+        <div id="auth-ui">
+            <!-- Will be populated by JS: Login Button OR User Menu -->
+            <button onclick="toggleLoginModal()" class="btn btn--primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Login / Signup</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <a href="contact.html" class="help-floating-btn" aria-label="Help Center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+    </svg>
+    Help
+  </a>
+
+  <!-- HERO SECTION -->
+  <section class="hero bg-gradient-light relative overflow-hidden">
+    <div class="hero__bg-shape absolute pointer-events-none"></div>
+
+    <div class="container hero__grid">
+      <div class="hero__content text-left">
+        <span class="hero__badge inline-block font-semibold">
+           Start your journey from the Right Path
+        </span>
+        <h1 class="hero__title leading-tight">
+          Learn Skills That <br> <span class="accent">Actually Matter</span>
+        </h1>
+        <p class="hero__subtitle text-muted max-w-500">
+          Practical, hands-on courses designed to help you master new skills and concepts. Start learning today and build things that matter.
+        </p>
+        <div class="hero__actions flex gap-16">
+          <a href="#catalog" class="btn btn--primary">Explore Courses</a>
+          <a href="#features" class="btn btn--ghost">Learn More</a>
+        </div>
+        
+        <div class="hero__meta flex gap-24 text-muted mt-20">
+          <div class="meta-item flex items-center gap-8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Verified Content</span>
+          </div>
+          <div class="meta-item flex items-center gap-8">
+             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Secure Platform</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__image">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+               alt="Group of students learning together" class="radius-lg shadow-lg">
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- COURSES SECTION -->
+  <main id="catalog" class="section" style="padding-top: 4rem;">
+    <div class="container">
+      
+      <!-- MY COURSES SECTION (Hidden by default) -->
+      <div id="my-courses-section" class="hidden" style="margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border-color);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h2 class="section__title" style="margin:0 0 4px 0; font-size: 1.75rem; letter-spacing: -0.02em;">Your Learning</h2>
+              <p class="text-muted" style="margin:0; font-size: 0.95rem;">Jump back into your recently purchased courses.</p>
+            </div>
+            <a href="my-courses.html" style="display: inline-flex; align-items: center; gap: 6px; color: var(--text-main); font-weight: 600; font-size: 0.9rem; padding: 8px 16px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 99px; transition: all 0.2s ease;" onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';" onmouseout="this.style.borderColor='var(--border-color)'; this.style.color='var(--text-main)';">
+              Go to Dashboard &rarr;
+            </a>
+          </div>
+          
+          <div id="my-courses-grid" class="my-courses-grid">
+              </div>
+      </div>
+
+      <div class="section__head"
+        style="display:flex;align-items:center;justify-content:space-between;gap:12px; flex-wrap:wrap; margin-bottom: 40px;">
+        <div>
+           <h2 class="section__title" style="margin-bottom: 8px;">Explore Our Catalog</h2>
+           <p style="color: var(--text-muted);">Find the perfect course for you.</p>
+        </div>
+        <div class="tools">
+          <div class="search" style="position: relative;">
+            <input id="searchInput" type="text" class="search__input" placeholder="Search for concepts..." style="width: 300px; padding-left: 40px;" />
+            <svg style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="courses" class="grid" aria-live="polite">
+          <!-- Loaded by JS -->
+      </div>
+
+      <div id="emptyState" class="empty hidden" role="status" aria-hidden="true" style="padding: 60px; text-align: center; background: #f8fafc; border-radius: 16px;">
+        <div class="empty__card">
+          <div class="empty__emoji" style="width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 16px; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">No courses found</h3>
+          <p>Try adjusting your search terms.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- REVIEWS MARQUEE SECTION -->
+  <section class="reviews-section">
+    <div class="container" style="text-align: center; margin-bottom: 40px;">
+        <h2 class="section__title">See what others are saying</h2>
+        <p style="color: var(--text-muted);">Real reviews from our community of learners.</p>
+    </div>
+    
+    <div class="reviews-scroll-container">
+        <div class="reviews-track" id="reviews-track">
+            <!-- Reviews injected by JS -->
+        </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="section bg-white">
+    <div class="container">
+      <div class="section__header--center">
+        <h2>Why Learn With Us?</h2>
+        <p class="text-muted">We focus on quality and accessibility.</p>
+      </div>
+
+      <div class="grid features-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14"></path>
+              <path d="M13 5l7 7-7 7"></path>
+            </svg>
+          </div>
+          <h3>Self-Paced Learning</h3>
+          <p>Access your content anytime, anywhere. No deadlines, just learning on your schedule.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon icon-green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+              <path d="M8 11V8a4 4 0 1 1 8 0v3"></path>
+            </svg>
+          </div>
+          <h3>Lifetime Access</h3>
+          <p>Pay once, keep it forever. Revisit lessons whenever you need a refresher.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-yellow">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v18"></path>
+              <path d="M3 12h18"></path>
+              <path d="M5.5 5.5l13 13"></path>
+              <path d="M18.5 5.5l-13 13"></path>
+            </svg>
+          </div>
+          <h3>Curated Content</h3>
+          <p>Focused topics without the fluff. Get the insights you need quickly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer class="footer">
+    <div class="container footer__inner">
+
+      <!-- Brand & Contact -->
+      <div>
+        <div class="brand" style="margin-bottom: 1rem;">
+          <span class="brand__dot"></span>
+          <span class="brand__name">Stribble</span>
+        </div>
+
+        <p style="font-size: 0.95rem; line-height: 1.6; max-width: 380px;">
+          Empowering learners worldwide with accessible, high-quality education.
+        </p>
+        <p style="font-size: 0.8rem; line-height: 1.6; max-width: 420px; margin-top: 1rem; opacity: 0.8;">
+          <strong>Disclaimer:</strong> The content provided on this platform is strictly for educational purposes. It does not constitute financial advice, investment recommendations, or guarantees of financial outcomes.
+        </p>
+
+        <div style="margin-top: 1.5rem;">
+          <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;">Contact Us:</p>
+          <a href="mailto:contact@stribble.site" style="color: var(--accent);">contact@stribble.site</a>
+        </div>
+        
+        <div style="margin-top: 1.5rem;">
+            <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 6px;">Address:</p>
+            <p style="font-size: 0.9rem; line-height: 1.6;">
+                Door No: 9-73d,<br>
+                Pujari palem,<br>
+                palivela,<br>
+                Kotthapeta,<br>
+                East Godavari District, 533229,<br>
+                Andhra Pradesh, India
+            </p>
+        </div>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 style="font-size: 1rem; margin-bottom: 1.5rem;">Legal</h4>
+        <div style="display: flex; flex-direction: column; font-size: 0.95rem;">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+            <a href="/refund">Refund Policy</a>
+            <a href="/delivery-policy">Delivery Policy</a>
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div>
+        <h4 style="font-size: 1rem; margin-bottom: 1.5rem;">Platform</h4>
+        <div style="display: flex; flex-direction: column; font-size: 0.95rem;">
+            <a href="/contact">Contact</a>
+            <a href="/about">About Us</a>
+            <a href="/">All Courses</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      &copy; <span id="year"></span> Stribble. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- UNIFIED AUTH MODAL -->
+  <div id="student-login-overlay" class="login-overlay" style="display: none;">
+    <div class="login-box">
+      <button class="close-btn" onclick="toggleLoginModal()">×</button>
+      
+      <!-- DYNAMIC TITLE -->
+       <h3 id="auth-title" style="text-align: center; margin-bottom: 20px; color: #1e293b;">Create Account</h3>
+       <div id="auth-error" class="field-error" style="text-align: center; margin-bottom: 15px; display: none;"></div>
+
+
+      <!-- SIGNUP FORM (Default) -->
+       <form id="signup-form" autocomplete="off">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="John Doe" required>
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+           <input type="password" name="password" placeholder="Create a password" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Sign Up</button>
+      </form>
+
+      <!-- LOGIN FORM (Hidden) -->
+       <form id="login-form" style="display:none;" autocomplete="off">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label>Password</label>
+           <input type="password" name="password" placeholder="••••••" required autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Log In</button>
+        <div class="forgot-password-wrapper" style="text-align: center; margin-top: 10px;">
+            <a href="#" onclick="showForgotForm(); return false;" style="color: #64748b; font-size: 0.85rem;">Forgot Password?</a>
+        </div>
+      </form>
+
+       <!-- SEPARATOR -->
+       <div id="auth-separator" style="display:flex; align-items:center; margin:20px 0; color:#aaa;">
+         <span style="flex:1; border-bottom:1px solid #eee;"></span>
+         <span style="padding:0 10px; font-size:12px;">OR</span>
+         <span style="flex:1; border-bottom:1px solid #eee;"></span>
+       </div>
+
+
+       <!-- GOOGLE AUTH (Common) -->
+       <a id="google-auth-btn" href="/auth/google" class="btn btn--block" style="background:white; color:#333; border:1px solid #ddd; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px; text-decoration: none;">
+         <img src="https://www.svgrepo.com/show/475656/google-color.svg" width="20" alt="G">
+         Continue with Google
+       </a>
+
+
+      <!-- AUTH FOOTER LINKS -->
+      <div id="auth-footer" style="text-align: center; font-size: 0.9rem;">
+          <!-- Signup Footer (Default) -->
+          <div id="signup-footer">
+              Already have an account? <a href="#" onclick="switchAuthMode('login'); return false;" style="color: #3b82f6; font-weight: 500;">Log In</a>
+          </div>
+          
+          <!-- Login Footer (Hidden) -->
+           <div id="login-footer" style="display:none; display: flex; flex-direction: column; gap: 8px;">
+                <div>
+                    Don't have an account? <a href="#" onclick="switchAuthMode('signup'); return false;" style="color: #3b82f6; font-weight: 500;">Sign Up</a>
+                </div>
+           </div>
+      </div>
+
+      <!-- OTP FORM (Hidden) -->
+      <form id="otp-form" style="display:none;">
+        <div style="text-align:center; margin-bottom:15px;">
+            <p style="font-size:0.9rem; color:#666;">Enter the code sent to your email</p>
+            <p id="otp-email" style="font-weight:600; font-size:0.95rem;"></p>
+        </div>
+        <div class="field">
+            <label>Verification Code</label>
+            <input type="text" name="otp" placeholder="123456" maxlength="6" style="text-align:center; letter-spacing:5px; font-size:1.2rem;" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Verify & Login</button>
+        <button type="button" onclick="switchAuthMode('signup')" style="margin-top:10px; background:none; border:none; width:100%; color:#666; font-size:0.85rem; cursor:pointer;">Back</button>
+      </form>
+
+       <!-- FORGOT PASSWORD FORM (Hidden) -->
+       <div id="forgotPasswordContainer" style="display:none;">
+           <p style="text-align:center; font-size:0.9rem; color:#666; margin-bottom:20px;">Enter your email address and we'll send you a reset code.</p>
+           
+           <form id="forgotPasswordForm">
+               <div class="field">
+                   <label for="resetEmail">Email Address</label>
+                   <input type="email" id="resetEmail" name="email" placeholder="e.g., yourname@example.com" required autocomplete="off">
+               </div>
+
+               <button type="submit" class="btn btn--primary btn--block">Send Reset Code</button>
+
+               <div class="back-link-wrapper" style="text-align: center; margin-top: 10px;">
+                   <a href="#" id="backToLogin" onclick="switchAuthMode('login'); return false;" style="color:#666; font-size:0.85rem; text-decoration:none;">Back to Login</a>
+               </div>
+           </form>
+       </div>
+
+      <!-- RESET PASSWORD FORM (Hidden) -->
+      <form id="reset-form" style="display:none;">
+          <h3 style="text-align:center; margin-bottom:15px; font-size:1.2rem;">New Password</h3>
+          <p id="reset-email-display" style="text-align:center; font-size:0.9rem; font-weight:600; margin-bottom:15px;"></p>
+          <div class="field">
+              <label>Verification Code</label>
+              <input type="text" name="otp" placeholder="123456" maxlength="6" style="text-align:center; letter-spacing:5px;" required>
+          </div>
+          <div class="field">
+              <label>New Password</label>
+              <input type="password" name="newPassword" placeholder="New Password" required>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block">Reset Password</button>
+      </form>
+      
+    </div>
+  </div>
+
+
+
+
+
+  <!-- PREMIUM REVIEW MODAL -->
+  <div id="review-modal-overlay" class="review-modal-overlay">
+      <div class="review-modal">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <h3 style="margin:0;">Write a Review</h3>
+              <button id="btn-close-review-modal" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+          </div>
+          
+          <p id="modal-course-title" style="color:#64748b; font-size:0.9rem; margin-bottom:20px;">Course Title</p>
+          
+          <form id="review-form">
+              <input type="hidden" name="courseId" id="modal-course-id">
+              <input type="hidden" name="rating" id="review-rating" value="0">
+              
+              <div class="star-rating-widget">
+                  <div class="stars" id="modal-stars">
+                      <span class="star" data-value="1">★</span>
+                      <span class="star" data-value="2">★</span>
+                      <span class="star" data-value="3">★</span>
+                      <span class="star" data-value="4">★</span>
+                      <span class="star" data-value="5">★</span>
+                  </div>
+                  <span id="rating-label" style="font-size:0.9rem; color:#64748b;">Select a rating</span>
+              </div>
+              
+              <div style="margin-bottom:20px;">
+                  <label>Your Review</label>
+                  <textarea name="comment" rows="4" class="input-field" placeholder="Share your experience with this course..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn--primary btn--block">Submit Review</button>
+          </form>
+      </div>
+  </div>
+
+  <style>
+  /* Toast Notification Styles */
+  .toast-container {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(360px, calc(100vw - 24px));
+      z-index: 2600;
+      pointer-events: none;
+  }
+
+  .toast {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid #dbe5f0;
+      border-left: 4px solid #3b82f6;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 36px -24px rgba(15, 23, 42, 0.45);
+      font-size: 0.92rem;
+      color: #1e293b;
+      line-height: 1.45;
+      animation: slideIn 0.3s ease-out, fadeOut 0.25s ease-in 2.75s forwards;
+      opacity: 0;
+      animation-fill-mode: forwards;
+  }
+
+  .toast span:first-child {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #eff6ff;
+      font-size: 1rem;
+      line-height: 1;
+  }
+
+  .toast span:last-child {
+      min-width: 0;
+      word-break: break-word;
+  }
+
+  .toast.success {
+      border-left-color: #10b981;
+  }
+
+  .toast.success span:first-child {
+      background: #ecfdf5;
+  }
+
+  .toast.error {
+      border-left-color: #ef4444;
+  }
+
+  .toast.error span:first-child {
+      background: #fef2f2;
+  }
+  
+  @keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); visibility: hidden; } }
+
+  /* Star Rating Styles */
+  .star-rating-widget .stars {
+      display: inline-flex;
+      gap: 8px;
+      cursor: pointer;
+  }
+  .star-rating-widget .star {
+      font-size: 2.5rem;
+      color: #e2e8f0; /* Empty star color */
+      transition: color 0.2s, transform 0.1s;
+      line-height: 1;
+  }
+  .star-rating-widget .star.active,
+  .star-rating-widget .star.hover {
+      color: #fbbf24; /* Gold */
+  }
+  .star-rating-widget .star:hover {
+      transform: scale(1.1);
+  }
+
+  /* Login Modal Styles */
+  .login-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999;
+  }
+  .login-box {
+    background: white; padding: 30px; border-radius: 12px;
+    width: 90%; max-width: 400px; position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease-out;
+  }
+  .close-btn {
+    position: absolute; top: 10px; right: 15px;
+    background: none; border: none; font-size: 24px; cursor: pointer; color: #666;
+  }
+  .auth-tab {
+      flex: 1; text-align: center; padding: 10px; cursor: pointer; color: #666; font-weight: 500;
+  }
+  .active-tab {
+      border-bottom: 2px solid #3b82f6; color: #3b82f6;
+  }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 0.85rem; color: #333; margin-bottom: 4px; }
+  .field input { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  /* Mobile tweak for hero */
+  @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr !important; }
+      .hero__content { text-align: center !important; }
+      .hero__actions { justify-content: center !important; }
+      .hero__meta { justify-content: center !important; }
+      .hero__image { display: none; } /* Hide illustration on small screens or move below */
+      .toast-container {
+          top: 12px;
+          right: 12px;
+          left: 12px;
+          width: auto;
+      }
+      .toast {
+          font-size: 0.86rem;
+          padding: 12px;
+      }
+      .toast span:first-child {
+          width: 30px;
+          height: 30px;
+      }
+  }
+  </style>
+
+  <script src="/js/settings.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+
+</html>
